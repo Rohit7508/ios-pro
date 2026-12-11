@@ -14,6 +14,12 @@
 		A10000000000000000000005 /* CameraPermissionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* CameraPermissionState.swift */; };
 		A10000000000000000000006 /* CameraPermissionStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* CameraPermissionStateTests.swift */; };
 		A10000000000000000000007 /* CameraExposureClamping.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* CameraExposureClamping.swift */; };
+		B10000000000000000000001 /* MediaCaptureTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000001 /* MediaCaptureTypes.swift */; };
+		B10000000000000000000002 /* CaptureCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* CaptureCapabilities.swift */; };
+		B10000000000000000000003 /* PhotoCaptureService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* PhotoCaptureService.swift */; };
+		B10000000000000000000004 /* VideoRecordingService.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* VideoRecordingService.swift */; };
+		B10000000000000000000005 /* MediaLibrarySaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000005 /* MediaLibrarySaver.swift */; };
+		B10000000000000000000006 /* MediaCapturePlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000006 /* MediaCapturePlannerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,6 +45,12 @@
 		A2000000000000000000000A /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		A2000000000000000000000B /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		A2000000000000000000000C /* CameraExposureClamping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraExposureClamping.swift; sourceTree = "<group>"; };
+		B20000000000000000000001 /* MediaCaptureTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaCaptureTypes.swift; sourceTree = "<group>"; };
+		B20000000000000000000002 /* CaptureCapabilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureCapabilities.swift; sourceTree = "<group>"; };
+		B20000000000000000000003 /* PhotoCaptureService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCaptureService.swift; sourceTree = "<group>"; };
+		B20000000000000000000004 /* VideoRecordingService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoRecordingService.swift; sourceTree = "<group>"; };
+		B20000000000000000000005 /* MediaLibrarySaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaLibrarySaver.swift; sourceTree = "<group>"; };
+		B20000000000000000000006 /* MediaCapturePlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaCapturePlannerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -75,6 +87,7 @@
 			children = (
 				A30000000000000000000005 /* App */,
 				A30000000000000000000006 /* Camera */,
+				B30000000000000000000001 /* Capture */,
 				A30000000000000000000007 /* Views */,
 				A20000000000000000000007 /* Info.plist */,
 			);
@@ -85,6 +98,7 @@
 			sourceTree = "<group>";
 			children = (
 				A20000000000000000000006 /* CameraPermissionStateTests.swift */,
+				B20000000000000000000006 /* MediaCapturePlannerTests.swift */,
 			);
 		};
 		A30000000000000000000004 /* Products */ = {
@@ -118,6 +132,18 @@
 			path = Views;
 			sourceTree = "<group>";
 			children = (A20000000000000000000002 /* ContentView.swift */,);
+		};
+		B30000000000000000000001 /* Capture */ = {
+			isa = PBXGroup;
+			path = Capture;
+			sourceTree = "<group>";
+			children = (
+				B20000000000000000000001 /* MediaCaptureTypes.swift */,
+				B20000000000000000000002 /* CaptureCapabilities.swift */,
+				B20000000000000000000003 /* PhotoCaptureService.swift */,
+				B20000000000000000000004 /* VideoRecordingService.swift */,
+				B20000000000000000000005 /* MediaLibrarySaver.swift */,
+			);
 		};
 /* End PBXGroup section */
 
@@ -197,13 +223,21 @@
 				A10000000000000000000004 /* CameraPreview.swift in Sources */,
 				A10000000000000000000005 /* CameraPermissionState.swift in Sources */,
 				A10000000000000000000007 /* CameraExposureClamping.swift in Sources */,
+				B10000000000000000000001 /* MediaCaptureTypes.swift in Sources */,
+				B10000000000000000000002 /* CaptureCapabilities.swift in Sources */,
+				B10000000000000000000003 /* PhotoCaptureService.swift in Sources */,
+				B10000000000000000000004 /* VideoRecordingService.swift in Sources */,
+				B10000000000000000000005 /* MediaLibrarySaver.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A60000000000000000000004 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (A10000000000000000000006 /* CameraPermissionStateTests.swift */,);
+			files = (
+				A10000000000000000000006 /* CameraPermissionStateTests.swift */,
+				B10000000000000000000006 /* MediaCapturePlannerTests.swift */,
+			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */

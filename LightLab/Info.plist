@@ -2,9 +2,11 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Explains the sole protected resource requested by this minimal camera app. -->
+	<!-- Explains the protected resources used for camera preview and saved captures. -->
 	<key>NSCameraUsageDescription</key>
-	<string>LightLab uses the camera to show a live preview.</string>
+	<string>LightLab uses the camera to show a live preview and capture photos and video.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>LightLab saves captured photos and videos to your library.</string>
 	<key>CFBundleDisplayName</key>
 	<string>LightLab</string>
 	<key>CFBundleExecutable</key>
