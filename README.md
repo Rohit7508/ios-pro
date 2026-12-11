@@ -11,6 +11,10 @@ LightLab is a small, standalone SwiftUI camera-preview app for learning and test
 
 The project has no third-party dependencies. The camera permission prompt is declared by `NSCameraUsageDescription` in `LightLab/Info.plist`. If access is denied, the app explains why the preview is unavailable and provides a Settings shortcut.
 
+## GitHub Actions build
+
+The `.github/workflows/swift.yml` workflow builds the Xcode project for iOS devices without code signing, packages `LightLab-unsigned.ipa` with the required `Payload/LightLab.app` layout, and uploads it as the `LightLab-unsigned-ipa` workflow artifact. It runs XCTest on an available iPhone Simulator when the shared test scheme exists. Download the artifact and provide it to SideLoadly for signing and installation; the generated IPA is ignored by Git and is not committed.
+
 ## Project files
 
 - `LightLab.xcodeproj/project.pbxproj` defines the app and XCTest targets with an iOS 16 deployment target.
@@ -26,4 +30,4 @@ The project has no third-party dependencies. The camera permission prompt is dec
 
 ## Platform note
 
-This project was prepared on Windows. Xcode, `xcodebuild`, and the Swift compiler are not available here, so iOS compilation and XCTest execution must be verified on macOS with Xcode.
+This project can be edited on Windows, but local iOS builds require macOS and Xcode. The GitHub Actions workflow runs the Xcode build and available XCTest suite on a macOS runner.

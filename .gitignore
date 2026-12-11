@@ -1,6 +1,7 @@
 # Xcode build products and per-user project state.
 build/
 DerivedData/
+LightLab-unsigned.ipa
 *.xcuserstate
 xcuserdata/
 *.xccheckout

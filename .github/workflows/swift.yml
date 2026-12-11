@@ -1,22 +1,102 @@
-# This workflow will build a Swift project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-swift
-
-name: Swift
+name: LightLab iOS
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
-
+    name: Build and test LightLab
     runs-on: macos-latest
+    timeout-minutes: 30
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Build
-      run: swift build -v
-    - name: Run tests
-      run: swift test -v
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Inspect Xcode project
+        run: xcodebuild -list -project LightLab.xcodeproj
+
+      - name: Build unsigned iOS app
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild \
+            -project LightLab.xcodeproj \
+            -scheme LightLab \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath "$RUNNER_TEMP/LightLabBuild" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Package unsigned IPA
+        id: package
+        shell: bash
+        run: |
+          set -euo pipefail
+          app_path="$RUNNER_TEMP/LightLabBuild/Build/Products/Release-iphoneos/LightLab.app"
+          package_root="$RUNNER_TEMP/LightLabPackage"
+          ipa_path="$GITHUB_WORKSPACE/LightLab-unsigned.ipa"
+
+          test -d "$app_path"
+          mkdir -p "$package_root/Payload"
+          cp -R "$app_path" "$package_root/Payload/LightLab.app"
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent \
+            "$package_root/Payload" "$ipa_path"
+          /usr/bin/unzip -t "$ipa_path"
+          /usr/bin/unzip -Z1 "$ipa_path" | grep -Fxq "Payload/LightLab.app/Info.plist"
+
+      - name: Run XCTest on an iOS Simulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          scheme_path="LightLab.xcodeproj/xcshareddata/xcschemes/LightLab.xcscheme"
+
+          if [[ -f "$scheme_path" ]]; then
+            simulator_id="$(
+              xcrun simctl list devices available --json | python3 -c '
+          import json, sys
+          data = json.load(sys.stdin)
+          devices = (
+              device
+              for runtime_devices in data["devices"].values()
+              for device in runtime_devices
+              if device.get("isAvailable") and "iPhone" in device.get("name", "")
+          )
+          print(next((device["udid"] for device in devices), ""))
+          '
+            )"
+            if [[ -z "$simulator_id" ]]; then
+              echo "::error::No available iPhone Simulator was found."
+              exit 1
+            fi
+
+            xcodebuild \
+              -project LightLab.xcodeproj \
+              -scheme LightLab \
+              -destination "platform=iOS Simulator,id=$simulator_id" \
+              -derivedDataPath "$RUNNER_TEMP/LightLabTests" \
+              CODE_SIGNING_ALLOWED=NO \
+              CODE_SIGNING_REQUIRED=NO \
+              test
+          else
+            echo "::notice::No shared LightLab test scheme is available; skipping XCTest."
+          fi
+
+      - name: Upload unsigned IPA
+        if: always() && steps.package.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: LightLab-unsigned-ipa
+          path: LightLab-unsigned.ipa
+          if-no-files-found: error
