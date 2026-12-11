@@ -16,11 +16,12 @@ The project has no third-party dependencies. The camera permission prompt is dec
 - `LightLab.xcodeproj/project.pbxproj` defines the app and XCTest targets with an iOS 16 deployment target.
 - `LightLab/App/LightLabApp.swift` launches the SwiftUI app.
 - `LightLab/Views/ContentView.swift` presents the permission/error state and preview, and stops capture when the app becomes inactive.
-- `LightLab/Camera/CameraManager.swift` requests camera permission and configures, starts, and stops `AVCaptureSession` on one serial queue.
+- `LightLab/Camera/CameraManager.swift` requests permission before creating the capture session, selects a format from the device's supported formats, and serializes session lifecycle work on a dedicated queue. Startup uses automatic exposure only.
+- `LightLab/Camera/CameraExposureClamping.swift` validates ISO and shutter durations for future manual-exposure work; shutter duration is also limited by the active frame duration.
 - `LightLab/Camera/CameraPreview.swift` embeds `AVCaptureVideoPreviewLayer` in SwiftUI.
 - `LightLab/Camera/CameraPermissionState.swift` maps AVFoundation authorization statuses to user-facing states.
 - `LightLab/Info.plist` declares the camera purpose string and app display name.
-- `LightLabTests/CameraPermissionStateTests.swift` tests permission-state mapping and guidance without camera hardware.
+- `LightLabTests/CameraPermissionStateTests.swift` tests permission-state mapping plus ISO and shutter clamping without camera hardware.
 - `.gitignore` excludes local Xcode and build output.
 
 ## Platform note

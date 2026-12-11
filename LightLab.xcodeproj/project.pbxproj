@@ -13,6 +13,7 @@
 		A10000000000000000000004 /* CameraPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000004 /* CameraPreview.swift */; };
 		A10000000000000000000005 /* CameraPermissionState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000005 /* CameraPermissionState.swift */; };
 		A10000000000000000000006 /* CameraPermissionStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000006 /* CameraPermissionStateTests.swift */; };
+		A10000000000000000000007 /* CameraExposureClamping.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* CameraExposureClamping.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,6 +38,7 @@
 		A20000000000000000000009 /* LightLabTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = LightLabTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A2000000000000000000000A /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		A2000000000000000000000B /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
+		A2000000000000000000000C /* CameraExposureClamping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraExposureClamping.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -106,6 +108,7 @@
 			sourceTree = "<group>";
 			children = (
 				A20000000000000000000003 /* CameraManager.swift */,
+				A2000000000000000000000C /* CameraExposureClamping.swift */,
 				A20000000000000000000004 /* CameraPreview.swift */,
 				A20000000000000000000005 /* CameraPermissionState.swift */,
 			);
@@ -193,6 +196,7 @@
 				A10000000000000000000003 /* CameraManager.swift in Sources */,
 				A10000000000000000000004 /* CameraPreview.swift in Sources */,
 				A10000000000000000000005 /* CameraPermissionState.swift in Sources */,
+				A10000000000000000000007 /* CameraExposureClamping.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

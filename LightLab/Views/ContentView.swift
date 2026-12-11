@@ -10,8 +10,10 @@ struct ContentView: View {
         ZStack {
             Color.black.ignoresSafeArea()
 
-            if camera.permissionState == .authorized, camera.errorMessage == nil {
-                CameraPreview(session: camera.session)
+            if camera.permissionState == .authorized,
+               camera.errorMessage == nil,
+               let session = camera.session {
+                CameraPreview(session: session)
                     .ignoresSafeArea()
             } else {
                 accessMessage
