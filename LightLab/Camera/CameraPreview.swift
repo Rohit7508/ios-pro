@@ -21,7 +21,7 @@ struct CameraPreview: UIViewRepresentable {
 }
 
 /// Sizes the camera preview layer to the view bounds.
-private final class PreviewView: UIView {
+final class PreviewView: UIView {
     override class var layerClass: AnyClass {
         AVCaptureVideoPreviewLayer.self
     }
