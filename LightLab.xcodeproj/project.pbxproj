@@ -19,7 +19,7 @@
 /* Begin PBXContainerItemProxy section */
 		A50000000000000000000001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = A30000000000000000000001 /* Project object */;
+			containerPortal = A30000000000000000000008 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = A40000000000000000000001;
 			remoteInfo = LightLab;
