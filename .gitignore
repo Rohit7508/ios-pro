@@ -1,0 +1,16 @@
+# Xcode build products and per-user project state.
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+
+# Swift Package Manager and CocoaPods generated files.
+.build/
+.build-artifacts/
+Pods/
+
+# macOS Finder metadata.
+.DS_Store
