@@ -83,7 +83,6 @@ final class PhotoCaptureService: NSObject {
         switch codec {
         case .appleProRAW:
             let rawFormat = output.availableRawPhotoPixelFormatTypes
-                .map(\.uint32Value)
                 .first(where: { AVCapturePhotoOutput.isAppleProRAWPixelFormat($0) })
             if let rawFormat {
                 settings = AVCapturePhotoSettings(rawPixelFormatType: rawFormat)
